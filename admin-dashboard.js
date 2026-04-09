@@ -160,17 +160,33 @@ function handleLogout() {
   spinner.style.display = 'flex';
   
   setTimeout(() => {
-    window.location.href = 'index.html';
+    window.location.href = 'role-selection.html';
   }, 1500);
 }
+
+// Mobile sidebar toggle
+function toggleSidebar() {
+  document.querySelector('.sidebar').classList.toggle('open');
+}
+
+function checkMobile() {
+  const btn = document.querySelector('.hamburger-btn');
+  if (window.innerWidth <= 768) {
+    btn.style.display = 'flex';
+  } else {
+    btn.style.display = 'none';
+    document.querySelector('.sidebar').classList.remove('open');
+  }
+}
+checkMobile();
+window.addEventListener('resize', checkMobile);
 
 function showSection(name, el) {
   const currentActive = document.querySelector('.section.active');
   const newSection = document.getElementById('section-' + name);
-  
+
   if (currentActive && currentActive !== newSection) {
     currentActive.classList.add('fade-out');
-    
     setTimeout(() => {
       currentActive.classList.remove('active', 'fade-out');
       newSection.classList.add('active');
@@ -178,9 +194,14 @@ function showSection(name, el) {
   } else {
     newSection.classList.add('active');
   }
-  
+
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   el.classList.add('active');
+
+  // Close sidebar on mobile after nav click
+  if (window.innerWidth <= 768) {
+    document.querySelector('.sidebar').classList.remove('open');
+  }
 }
 
 function selectPurok(el, name) {
@@ -319,69 +340,275 @@ let currentPurok = 'Purok 1';
 
 const householdHistory = {
   'Purok 1': [
-    { name: 'Juan Dela Cruz', total: 7, approved: 6, pending: 1 },
-    { name: 'Maria Santos', total: 5, approved: 4, pending: 1 },
-    { name: 'Pedro Reyes', total: 8, approved: 7, pending: 1 },
-    { name: 'Ana Garcia', total: 4, approved: 4, pending: 0 },
-    { name: 'Jose Fernandez', total: 9, approved: 8, pending: 1 }
+    { name: 'Juan Dela Cruz', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Maria Santos', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 1, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Pedro Reyes', total: 8, approved: 7, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Ana Garcia', total: 4, approved: 4, pending: 0, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' }
+    ]},
+    { name: 'Jose Fernandez', total: 9, approved: 8, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 3, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]}
   ],
   'Purok 2': [
-    { name: 'Luis Gonzales', total: 6, approved: 5, pending: 1 },
-    { name: 'Rosa Villegas', total: 7, approved: 6, pending: 1 },
-    { name: 'Filemon Tomas', total: 4, approved: 3, pending: 1 },
-    { name: 'Carmen Rodriguez', total: 8, approved: 7, pending: 1 },
-    { name: 'Daniel Cruz', total: 5, approved: 5, pending: 0 }
+    { name: 'Luis Gonzales', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Rosa Villegas', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Filemon Tomas', total: 4, approved: 3, pending: 1, items: [
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Carmen Rodriguez', total: 8, approved: 7, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Daniel Cruz', total: 5, approved: 5, pending: 0, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' }
+    ]}
   ],
   'Purok 3': [
-    { name: 'Ricardo Flores', total: 10, approved: 9, pending: 1 },
-    { name: 'Elena Santos', total: 6, approved: 5, pending: 1 },
-    { name: 'Marcus Aquino', total: 7, approved: 6, pending: 1 },
-    { name: 'Nina Moreno', total: 5, approved: 4, pending: 1 },
-    { name: 'Victor Pascual', total: 9, approved: 8, pending: 1 }
+    { name: 'Ricardo Flores', total: 10, approved: 9, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Elena Santos', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Marcus Aquino', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Nina Moreno', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Victor Pascual', total: 9, approved: 8, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]}
   ],
   'Purok 4': [
-    { name: 'Gabriel Torres', total: 4, approved: 3, pending: 1 },
-    { name: 'Sophia Fernandes', total: 5, approved: 4, pending: 1 },
-    { name: 'Adrian Navarro', total: 6, approved: 5, pending: 1 },
-    { name: 'Linda Castro', total: 5, approved: 4, pending: 1 },
-    { name: 'Edward Perez', total: 3, approved: 3, pending: 0 }
+    { name: 'Gabriel Torres', total: 4, approved: 3, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Sophia Fernandes', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Adrian Navarro', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Linda Castro', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Edward Perez', total: 3, approved: 3, pending: 0, items: [
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'approved' }
+    ]}
   ],
   'Purok 5': [
-    { name: 'Francisco Romero', total: 7, approved: 6, pending: 1 },
-    { name: 'Gloria Salazar', total: 8, approved: 7, pending: 1 },
-    { name: 'Hector Medina', total: 5, approved: 4, pending: 1 },
-    { name: 'Isabel Lim', total: 6, approved: 5, pending: 1 },
-    { name: 'Jerome Quinones', total: 4, approved: 4, pending: 0 }
+    { name: 'Francisco Romero', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Gloria Salazar', total: 8, approved: 7, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Hector Medina', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Isabel Lim', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Jerome Quinones', total: 4, approved: 4, pending: 0, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' }
+    ]}
   ],
   'Purok 6': [
-    { name: 'Alice Reyes', total: 5, approved: 4, pending: 1 },
-    { name: 'Bruno Santos', total: 6, approved: 5, pending: 1 },
-    { name: 'Claudia Flores', total: 4, approved: 3, pending: 1 },
-    { name: 'Diana Gutierrez', total: 7, approved: 6, pending: 1 }
+    { name: 'Alice Reyes', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Bruno Santos', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Claudia Flores', total: 4, approved: 3, pending: 1, items: [
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Diana Gutierrez', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]}
   ],
   'Purok 7': [
-    { name: 'Fernando Lopez', total: 8, approved: 7, pending: 1 },
-    { name: 'Gina Martinez', total: 6, approved: 5, pending: 1 },
-    { name: 'Henry Valdez', total: 9, approved: 8, pending: 1 },
-    { name: 'Iris Castillo', total: 5, approved: 4, pending: 1 }
+    { name: 'Fernando Lopez', total: 8, approved: 7, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 3, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Gina Martinez', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Henry Valdez', total: 9, approved: 8, pending: 1, items: [
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Iris Castillo', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]}
   ],
   'Purok 8': [
-    { name: 'Kevin Cortez', total: 7, approved: 6, pending: 1 },
-    { name: 'Laura Soto', total: 5, approved: 4, pending: 1 },
-    { name: 'Manuel Jimenez', total: 6, approved: 5, pending: 1 },
-    { name: 'Nora Fuentes', total: 5, approved: 4, pending: 1 }
+    { name: 'Kevin Cortez', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 3, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Laura Soto', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Manuel Jimenez', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Nora Fuentes', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]}
   ],
   'Purok 9': [
-    { name: 'Patricia Dominguez', total: 7, approved: 6, pending: 1 },
-    { name: 'Quinton Delgado', total: 8, approved: 7, pending: 1 },
-    { name: 'Rosa Campos', total: 6, approved: 5, pending: 1 },
-    { name: 'Samuel Ortiz', total: 5, approved: 4, pending: 1 }
+    { name: 'Patricia Dominguez', total: 7, approved: 6, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Quinton Delgado', total: 8, approved: 7, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Cooking Oil', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Rosa Campos', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Canned Goods', qty: 3, status: 'approved' },
+      { name: 'Sugar', qty: 2, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Samuel Ortiz', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Coffee', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'pending' }
+    ]}
   ],
   'Purok 10': [
-    { name: 'Ulysses Medrano', total: 6, approved: 5, pending: 1 },
-    { name: 'Vanessa Guerrero', total: 5, approved: 4, pending: 1 },
-    { name: 'Walter Morales', total: 4, approved: 3, pending: 1 },
-    { name: 'Ximena Pacheco', total: 6, approved: 5, pending: 1 }
+    { name: 'Ulysses Medrano', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 10kg', qty: 2, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Vanessa Guerrero', total: 5, approved: 4, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'approved' },
+      { name: 'Coffee', qty: 1, status: 'approved' },
+      { name: 'Canned Goods', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Walter Morales', total: 4, approved: 3, pending: 1, items: [
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Cooking Oil', qty: 1, status: 'approved' },
+      { name: 'Rice - 5kg', qty: 1, status: 'pending' }
+    ]},
+    { name: 'Ximena Pacheco', total: 6, approved: 5, pending: 1, items: [
+      { name: 'Rice - 5kg', qty: 3, status: 'approved' },
+      { name: 'Canned Goods', qty: 2, status: 'approved' },
+      { name: 'Sugar', qty: 1, status: 'pending' }
+    ]}
   ]
 };
 
@@ -470,7 +697,10 @@ function viewPurokReport() {
   document.getElementById('reportPendingRequests').textContent = pendingRequests;
 
   // Generate household cards
-  const householdHTML = historyData.map((h, idx) => `
+  const householdHTML = historyData.map((h, idx) => {
+    const approvedItems = (h.items || []).filter(i => i.status === 'approved');
+    const pendingItems = (h.items || []).filter(i => i.status === 'pending');
+    return `
     <div class="report-household-card">
       <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px;">
         <h3 style="font-size:18px;color:#1a1a1a;margin:0;">${h.name}</h3>
@@ -481,7 +711,7 @@ function viewPurokReport() {
         <div class="report-household-stat-item">
           <div class="report-stat-icon blue">📋</div>
           <div>
-            <div class="report-stat-label">Total</div>
+            <div class="report-stat-label">Total Items</div>
             <div class="report-stat-number">${h.total}</div>
           </div>
         </div>
@@ -500,8 +730,50 @@ function viewPurokReport() {
           </div>
         </div>
       </div>
+
+      ${approvedItems.length > 0 ? `
+      <div style="margin-top:14px;">
+        <div style="font-size:13px;font-weight:600;color:#16a34a;margin-bottom:8px;">✔️ Approved Items:</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="background:#f0fdf4;text-align:left;">
+              <th style="padding:6px 10px;color:#166534;border-bottom:1px solid #bbf7d0;">Item</th>
+              <th style="padding:6px 10px;color:#166534;border-bottom:1px solid #bbf7d0;text-align:center;">Qty</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${approvedItems.map(item => `
+              <tr>
+                <td style="padding:6px 10px;border-bottom:1px solid #f0f0f0;">${item.name}</td>
+                <td style="padding:6px 10px;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:600;">${item.qty}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>` : ''}
+
+      ${pendingItems.length > 0 ? `
+      <div style="margin-top:12px;">
+        <div style="font-size:13px;font-weight:600;color:#ca8a04;margin-bottom:8px;">⏳ Pending Items:</div>
+        <table style="width:100%;border-collapse:collapse;font-size:13px;">
+          <thead>
+            <tr style="background:#fefce8;text-align:left;">
+              <th style="padding:6px 10px;color:#854d0e;border-bottom:1px solid #fde68a;">Item</th>
+              <th style="padding:6px 10px;color:#854d0e;border-bottom:1px solid #fde68a;text-align:center;">Qty</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${pendingItems.map(item => `
+              <tr>
+                <td style="padding:6px 10px;border-bottom:1px solid #f0f0f0;">${item.name}</td>
+                <td style="padding:6px 10px;border-bottom:1px solid #f0f0f0;text-align:center;font-weight:600;">${item.qty}</td>
+              </tr>
+            `).join('')}
+          </tbody>
+        </table>
+      </div>` : ''}
     </div>
-  `).join('');
+  `}).join('');
 
   document.getElementById('reportHouseholdDetails').innerHTML = householdHTML;
 

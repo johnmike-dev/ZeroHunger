@@ -12,6 +12,10 @@ body {
   margin-left: 210px;
 }
 
+@media (max-width: 768px) {
+  body { margin-left: 0; }
+}
+
 /* ========================= */
 /* Sidebar */
 /* ========================= */
@@ -372,15 +376,35 @@ h1 {
 
 
 /* ========================= */
-/* Responsive */
+/* Responsive - Mobile First */
 /* ========================= */
 
 @media (max-width: 768px) {
-  body { flex-direction: column; }
+  body {
+    flex-direction: column;
+    margin-left: 0;
+  }
 
   .sidebar {
     width: 100%;
-    flex-direction: column;
+    height: auto;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    right: 0;
+    height: auto;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    z-index: 98;
+  }
+
+  .sidebar.open {
+    max-height: 300px;
+  }
+
+  .sidebar-brand {
+    display: none;
   }
 
   nav {
@@ -391,27 +415,89 @@ h1 {
   }
 
   .nav-item {
-    flex: 1;
+    flex: 1 1 40%;
     justify-content: center;
     font-size: 12px;
     padding: 10px 8px;
     text-align: center;
+    min-width: 120px;
   }
 
-  .main { padding: 20px 16px; }
+  .topbar {
+    left: 0;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
 
-  h1 { font-size: 22px; }
+  .hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 22px;
+    padding: 4px 8px;
+  }
 
-  .form-card { padding: 20px 16px; }
+  .main {
+    padding: 70px 12px 20px;
+    margin-left: 0;
+  }
+
+  h1 { font-size: 20px; }
+
+  .form-card { padding: 16px 12px; }
 
   .form-actions { flex-direction: column; }
 
   .clear-btn { width: 100%; }
+
+  .food-item {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .food-stock { font-size: 11px; }
+
+  .track-modal-box {
+    max-height: 92vh;
+  }
+
+  .track-modal-header {
+    padding: 16px 16px 12px;
+  }
+
+  .track-modal-body {
+    padding: 12px 16px 20px;
+  }
+
+  .request-card {
+    padding: 14px 16px;
+  }
+
+  .request-card-top {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .item-tags {
+    gap: 6px;
+  }
+
+  .toast {
+    bottom: 16px;
+    right: 16px;
+    left: 16px;
+    max-width: 100%;
+  }
 }
 
 @media (max-width: 400px) {
   .nav-item { font-size: 11px; padding: 8px 4px; }
   .nav-icon { display: none; }
+  .nav-item { flex: 1 1 100%; }
 }
 
 /* ========================= */

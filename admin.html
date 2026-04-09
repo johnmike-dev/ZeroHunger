@@ -18,16 +18,34 @@
       <form onsubmit="handleLogin(event)">
         <div class="form-group">
           <label>Username</label>
-          <input type="text" placeholder="Enter username" required>
+          <input type="text" id="username" placeholder="Enter username" required>
         </div>
         <div class="form-group">
           <label>Password</label>
-          <input type="password" placeholder="Enter password" required>
+          <div style="position:relative;">
+            <input type="password" id="password" placeholder="Enter password" required style="width:100%;padding-right:44px;">
+            <button type="button" onclick="togglePassword()" id="toggleBtn" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;color:#888;display:flex;align-items:center;">
+              <!-- Eye icon (default: password hidden) -->
+              <svg id="icon-eye" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                <circle cx="12" cy="12" r="3"/>
+              </svg>
+              <!-- Slashed eye icon (shown when password is visible) -->
+              <svg id="icon-eye-off" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/>
+                <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/>
+                <line x1="1" y1="1" x2="23" y2="23"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div id="error-msg" style="display:none;background:#fee2e2;border:1px solid #fca5a5;color:#dc2626;padding:10px 14px;border-radius:8px;font-size:14px;margin-bottom:12px;">
+          ❌ Incorrect username or password. Please try again.
         </div>
         <button type="submit" class="login-btn">Login</button>
       </form>
 
-      <a href="index.html" class="back-link">&#8249; Back to Role Selection</a>
+      <a href="role-selection.html" class="back-link">&#8249; Back to Role Selection</a>
     </div>
 
     <p class="footer">Supporting SDG 2: Zero Hunger</p>
@@ -37,7 +55,31 @@
   <script>
     function handleLogin(e) {
       e.preventDefault();
-      window.location.href = 'admin-dashboard.html';
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value;
+      const errorMsg = document.getElementById('error-msg');
+
+      if (username === 'zerohunger' && password === 'SDG2') {
+        errorMsg.style.display = 'none';
+        window.location.href = 'admin-dashboard.html';
+      } else {
+        errorMsg.style.display = 'block';
+      }
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('password');
+      const eyeIcon = document.getElementById('icon-eye');
+      const eyeOffIcon = document.getElementById('icon-eye-off');
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeIcon.style.display = 'none';
+        eyeOffIcon.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeIcon.style.display = 'block';
+        eyeOffIcon.style.display = 'none';
+      }
     }
   </script>
 

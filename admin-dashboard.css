@@ -2,6 +2,10 @@
 
 body { display: flex; min-height: 100vh; background: #f3f4f6; margin-left: 210px; }
 
+@media (max-width: 768px) {
+  body { margin-left: 0; }
+}
+
 /* Sidebar */
 .sidebar {
   width: 210px;
@@ -180,11 +184,85 @@ tr:last-child td { border-bottom: none; }
 .action-btn:hover { background: #ea580c; }
 
 @media (max-width: 768px) {
-  body { flex-direction: column; }
-  .sidebar { width: 100%; padding-top: 0; }
-  nav { flex-direction: row; flex-wrap: wrap; }
-  .topbar { left: 0; }
-  .main { padding: 70px 16px 16px; }
+  body { flex-direction: column; margin-left: 0; }
+
+  .sidebar {
+    width: 100%;
+    height: auto;
+    position: fixed;
+    top: 50px;
+    left: 0;
+    right: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    z-index: 98;
+  }
+
+  .sidebar.open { max-height: 400px; }
+
+  .sidebar-brand { padding: 12px 16px; font-size: 13px; }
+
+  nav { flex-direction: row; flex-wrap: wrap; gap: 4px; padding: 8px; }
+
+  .nav-item {
+    flex: 1 1 40%;
+    justify-content: center;
+    font-size: 12px;
+    padding: 10px 6px;
+    text-align: center;
+    min-width: 100px;
+  }
+
+  .topbar {
+    left: 0;
+    justify-content: space-between;
+    padding: 0 16px;
+  }
+
+  .hamburger-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: white;
+    font-size: 22px;
+    padding: 4px 8px;
+  }
+
+  .main { padding: 60px 12px 20px; }
+
+  h1 { font-size: 20px; }
+  .section-sub { font-size: 13px; margin-bottom: 16px; }
+
+  .stat-cards { flex-direction: column; gap: 12px; }
+  .stat-card { padding: 16px; }
+  .stat-num { font-size: 22px; }
+
+  .table-card { padding: 16px 12px; overflow-x: auto; }
+  table { min-width: 500px; }
+
+  .masterlist-layout, .reports-layout, .settings-layout { flex-direction: column; }
+  .purok-list { width: 100%; }
+
+  .modal-content { width: 95%; padding: 20px 16px; max-height: 90vh; }
+  .full-report-content { padding: 16px; }
+  .report-summary-cards { grid-template-columns: 1fr 1fr; }
+  .report-household-stats { gap: 12px; }
+
+  .household-modal-buttons { flex-direction: column; }
+  .btn-view-report, .btn-download-report { width: 100%; }
+
+  .alert { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .dist-filters { flex-direction: column; }
+  .filter-select { width: 100%; }
+}
+
+@media (max-width: 400px) {
+  .nav-item { flex: 1 1 100%; font-size: 11px; }
+  .report-summary-cards { grid-template-columns: 1fr; }
 }
 
 /* Master List */

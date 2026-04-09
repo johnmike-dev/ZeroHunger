@@ -11,6 +11,12 @@
       document.querySelector('.topnav').classList.toggle('scrolled', window.scrollY > 10);
       const btn = document.getElementById('scrollTop');
       btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+
+      // Show dots when near bottom
+      const dotsContainer = document.querySelector('.pagination-dots-container');
+      const nearBottom = window.scrollY + window.innerHeight >= document.body.scrollHeight - 80;
+      dotsContainer.style.opacity = nearBottom ? '1' : '0';
+      dotsContainer.style.pointerEvents = nearBottom ? 'auto' : 'none';
     });
   </script>
 </head>
@@ -25,7 +31,7 @@
   </nav>
 
   <!-- Pagination dots -->
-  <div class="pagination-dots-container">
+  <div class="pagination-dots-container" style="opacity: 0; transition: opacity 0.4s ease; pointer-events: none;">
     <div class="pagination-dots">
       <div class="dot" onclick="window.location.href='index.html'"></div>
       <div class="dot" onclick="window.location.href='info.html'"></div>
