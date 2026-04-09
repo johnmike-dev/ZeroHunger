@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Barangay Food Request System</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    history.scrollRestoration = 'manual';
+    window.addEventListener('scroll', function() {
+      document.querySelector('.topnav').classList.toggle('scrolled', window.scrollY > 10);
+      const btn = document.getElementById('scrollTop');
+      btn.style.display = window.scrollY > 300 ? 'flex' : 'none';
+    });
+  </script>
+</head>
+<body>
+
+  <!-- Top Nav -->
+  <nav class="topnav">
+    <div class="topnav-logo">
+      <div class="topnav-icon">2</div>
+      <span class="topnav-label">SDG</span>
+    </div>
+  </nav>
+
+  <!-- Pagination dots -->
+  <div class="pagination-dots-container">
+    <div class="pagination-dots">
+      <div class="dot" onclick="window.location.href='index.html'"></div>
+      <div class="dot" onclick="window.location.href='info.html'"></div>
+      <div class="dot active" onclick="window.location.href='role-selection.html'"></div>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Barangay Food Request System</h1>
+      <p class="subtitle">Select your role to continue</p>
+      <div class="cards">
+        <div class="card resident" onclick="window.location.href='resident.html'">
+          <div class="icon">👤</div>
+          <h2>Resident</h2>
+          <p>Request food assistance and<br>track your applications</p>
+        </div>
+        <div class="card admin" onclick="window.location.href='admin.html'">
+          <div class="icon">🛡️</div>
+          <h2>Admin</h2>
+          <p>Manage requests and<br>oversee food distribution</p>
+        </div>
+      </div>
+      <p class="footer">Supporting SDG 2: Zero Hunger</p>
+    </div>
+
+  </section>
+
+  <!-- Scroll to Top -->
+  <button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="Back to top">↑</button>
+
+</body>
+</html>

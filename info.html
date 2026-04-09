@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #d6cec0;
+    }
+
+    .info-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .info-content {
+      display: flex;
+      gap: 24px;
+      flex: 1;
+      margin-bottom: 60px;
+    }
+
+    .info-left, .info-right {
+      flex: 1;
+      padding: 36px;
+      background: white;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    }
+
+    .sdg-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .sdg-icon {
+      width: 64px;
+      height: 64px;
+      background: #f97316;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 30px;
+      flex-shrink: 0;
+    }
+
+    .sdg-header h2 {
+      color: #1a1a1a;
+      font-size: 22px;
+      margin-bottom: 4px;
+    }
+
+    .sdg-sub {
+      color: #666;
+      font-size: 14px;
+    }
+
+    h3 {
+      color: #1a1a1a;
+      font-size: 18px;
+      margin: 18px 0 12px;
+    }
+
+    p {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+
+    h4 {
+      color: #1a1a1a;
+      font-size: 16px;
+      font-weight: 700;
+      margin: 16px 0 8px;
+    }
+
+    .targets-list, .benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+    }
+
+    .targets-list li {
+      color: #555;
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 10px;
+      padding-left: 20px;
+      position: relative;
+    }
+
+    .targets-list li:before {
+      content: '•';
+      position: absolute;
+      left: 0;
+    }
+
+    .benefits-list li {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.5;
+    }
+
+    .check {
+      color: #16a34a;
+      font-weight: bold;
+      flex-shrink: 0;
+    }
+
+    .callout {
+      background: #fefce8;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 16px 20px;
+      font-size: 14px;
+      color: #555;
+      line-height: 1.6;
+      margin-top: 24px;
+    }
+
+    .continue-btn {
+      background: #422e2e;
+      color: white;
+      border: none;
+      padding: 12px 32px;
+      font-size: 16px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: block;
+      margin: 24px auto 0;
+    }
+
+    .continue-btn:hover {
+      background: #97664b00;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    /* Pagination dots */
+    .pagination-dots {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 40px;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      background: #f0edeb;
+      width: 30px;
+      border-radius: 5px;
+    }
+
+    .dot:hover {
+      background: rgba(0, 0, 0, 0.5);
+    }
+
+    /* Decorative floating circles */
+    .bg-decoration {
+      position: fixed;
+      opacity: 0.1;
+      pointer-events: none;
+      border-radius: 50%;
+      background: rgb(128, 0, 32);
+    }
+
+    .decoration-1 {
+      width: 300px;
+      height: 300px;
+      top: -100px;
+      right: -100px;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .decoration-2 {
+      width: 200px;
+      height: 200px;
+      bottom: -50px;
+      left: -50px;
+      animation: float 8s ease-in-out infinite 2s;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(30px); }
+    }
+
+    @media (max-width: 768px) {
+      .info-content {
+        flex-direction: column;
+        gap: 20px;
+      }
+
+      .info-left, .info-right {
+        padding: 24px;
+      }
+
+      h3 {
+        font-size: 16px;
+      }
+
+      p {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Decorative floating circles -->
+  <div class="bg-decoration decoration-1"></div>
+  <div class="bg-decoration decoration-2"></div>
+
+  <div class="info-container">
+    <!-- Content -->
+    <div class="info-content">
+      <!-- Left -->
+      <div class="info-left">
+        <div class="sdg-header">
+          <div class="sdg-icon">🌾</div>
+          <div>
+            <h2>SDG 2: Zero Hunger</h2>
+            <p class="sdg-sub">End hunger, achieve food security</p>
+          </div>
+        </div>
+
+        <h3>Goal Overview</h3>
+        <p>The Sustainable Development Goal 2 aims to end hunger, achieve food security and improved nutrition, and promote sustainable agriculture by 2030. This goal recognizes that hunger and malnutrition are barriers to sustainable development as they create a cycle that makes it harder for nations to develop their human capital.</p>
+
+        <h3>Key Targets</h3>
+        <ul class="targets-list">
+          <li>End all forms of hunger and malnutrition</li>
+          <li>Double agricultural productivity</li>
+          <li>Ensure sustainable food production systems</li>
+          <li>Maintain genetic diversity of seeds and plants</li>
+          <li>Increase investment in rural infrastructure</li>
+        </ul>
+      </div>
+
+      <!-- Right -->
+      <div class="info-right">
+        <h3>Why This System Was Made</h3>
+
+        <h4>Our Mission</h4>
+        <p>The Barangay Food Request System was created to address food insecurity within our community by providing an efficient and transparent way for residents to request food assistance when needed.</p>
+
+        <h4>System Benefits</h4>
+        <ul class="benefits-list">
+          <li><span class="check">✓</span><span><strong>Transparent Process:</strong> Clear tracking of requests from submission to distribution</span></li>
+          <li><span class="check">✓</span><span><strong>Efficient Management:</strong> Streamlined inventory and distribution management</span></li>
+          <li><span class="check">✓</span><span><strong>Fair Distribution:</strong> Ensures equitable distribution of food resources</span></li>
+          <li><span class="check">✓</span><span><strong>Data-Driven:</strong> Helps identify patterns and improve future assistance programs</span></li>
+        </ul>
+
+        <div class="callout">
+          <strong>Together, we can achieve Zero Hunger.</strong> This system is a step towards ensuring that no one in our barangay goes hungry, contributing to the global effort of achieving SDG 2.
+        </div>
+      </div>
+    </div>
+
+    <!-- Button at Bottom -->
+    <div style="text-align: center; margin-top: 60px;">
+      <button class="continue-btn" onclick="window.location.href='role-selection.html'">Next</button>
+    </div>
+
+      <!-- Pagination dots -->
+    <div class="pagination-dots" style="margin-top: 120px; margin-bottom: 40px;">
+      <div class="dot" onclick="window.location.href='index.html'"></div>
+      <div class="dot active" onclick="window.location.href='info.html'"></div>
+      <div class="dot" onclick="window.location.href='role-selection.html'"></div>
+    </div>
+
+  </div>
+</body>
+</html>
