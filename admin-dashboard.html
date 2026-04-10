@@ -49,13 +49,13 @@
       <div class="table-card">
         <h2>Request Lists</h2>
         <table>
-          <thead><tr><th>Request ID</th><th>Name</th><th>Purok</th><th>Monthly Income</th><th>Master List</th><th>Request Date</th><th>Action</th></tr></thead>
+          <thead><tr><th>Request ID</th><th>Name</th><th>Purok</th><th>Reason for Request</th><th>Monthly Income</th><th>Master List</th><th>Request Date</th><th>Action</th></tr></thead>
           <tbody id="requestTableBody">
-            <tr><td>001</td><td>Juan Dela Cruz</td><td>Purok 1</td><td>₱5,000</td><td><span class="badge green-badge">Listed</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('001', event)">👁️ View Details</button></td></tr>
-            <tr><td>002</td><td>Maria Santos</td><td>Purok 2</td><td>₱3,500</td><td><span class="badge yellow-badge">Pending</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('002', event)">👁️ View Details</button></td></tr>
-            <tr><td>003</td><td>Pedro Reyes</td><td>Purok 3</td><td>₱4,200</td><td><span class="badge green-badge">Listed</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('003', event)">👁️ View Details</button></td></tr>
-            <tr><td>004</td><td>Ana Garcia</td><td>Purok 4</td><td>₱2,800</td><td><span class="badge red-badge">Not Listed</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('004', event)">👁️ View Details</button></td></tr>
-            <tr><td>005</td><td>Jose Fernandez</td><td>Purok 5</td><td>₱3,100</td><td><span class="badge green-badge">Listed</span></td><td>April 2, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('005', event)">👁️ View Details</button></td></tr>
+            <tr><td>001</td><td>Juan Dela Cruz</td><td>Purok 1</td><td>Unable to work due to illness...</td><td>₱5,000</td><td><span class="badge green-badge">Listed</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('001', event)">👁️ View Details</button></td></tr>
+            <tr><td>002</td><td>Maria Santos</td><td>Purok 2</td><td>Husband lost job...</td><td>₱3,500</td><td><span class="badge yellow-badge">Pending</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('002', event)">👁️ View Details</button></td></tr>
+            <tr><td>003</td><td>Pedro Reyes</td><td>Purok 3</td><td>Family of 6 needs assistance...</td><td>₱4,200</td><td><span class="badge green-badge">Listed</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('003', event)">👁️ View Details</button></td></tr>
+            <tr><td>004</td><td>Ana Garcia</td><td>Purok 4</td><td>Single mother with 3 children...</td><td>₱2,800</td><td><span class="badge red-badge">Not Listed</span></td><td>April 1, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('004', event)">👁️ View Details</button></td></tr>
+            <tr><td>005</td><td>Jose Fernandez</td><td>Purok 5</td><td>Senior citizen, pension not enough...</td><td>₱3,100</td><td><span class="badge green-badge">Listed</span></td><td>April 2, 2026</td><td><button class="view-details-btn" onclick="openDetailsModal('005', event)">👁️ View Details</button></td></tr>
           </tbody>
         </table>
       </div>
@@ -419,6 +419,11 @@
                 <span id="modalStatus"></span>
               </div>
             </div>
+          </div>
+
+          <div class="modal-section">
+            <h3>💬 Reason for Request</h3>
+            <p id="modalReason" style="margin:0;font-size:14px;color:#333;line-height:1.5;background:#fef3c7;padding:12px;border-radius:6px;border-left:4px solid #f59e0b;"></p>
           </div>
 
           <div class="modal-section">

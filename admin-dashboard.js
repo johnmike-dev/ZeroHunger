@@ -4,6 +4,7 @@ const requestDetails = {
     id: '001',
     name: 'Juan Dela Cruz',
     purok: 'Purok 1',
+    reason: 'Unable to work due to illness. Medical expenses have depleted savings.',
     items: [
       { item: 'Rice (5kg)', quantity: 1 },
       { item: 'Canned Goods', quantity: 2 },
@@ -14,6 +15,7 @@ const requestDetails = {
     id: '002',
     name: 'Maria Santos',
     purok: 'Purok 2',
+    reason: 'Husband lost job. No stable income for 2 months.',
     items: [
       { item: 'Rice (10kg)', quantity: 1 },
       { item: 'Instant Noodles', quantity: 5 },
@@ -24,6 +26,7 @@ const requestDetails = {
     id: '003',
     name: 'Pedro Reyes',
     purok: 'Purok 3',
+    reason: 'Family of 6 needs food assistance. Low monthly income.',
     items: [
       { item: 'Rice (5kg)', quantity: 1 },
       { item: 'Coffee (1)', quantity: 2 }
@@ -33,6 +36,7 @@ const requestDetails = {
     id: '004',
     name: 'Ana Garcia',
     purok: 'Purok 4',
+    reason: 'Single mother with 3 children. Cannot afford enough food.',
     items: [
       { item: 'Instant Noodles', quantity: 10 },
       { item: 'Canned Goods', quantity: 3 },
@@ -43,6 +47,7 @@ const requestDetails = {
     id: '005',
     name: 'Jose Fernandez',
     purok: 'Purok 5',
+    reason: 'Senior citizen. Pension not enough for basic needs.',
     items: [
       { item: 'Rice (10kg)', quantity: 1 },
       { item: 'Coffee (1)', quantity: 1 },
@@ -75,6 +80,7 @@ function openDetailsModal(requestId, event) {
   document.getElementById('modalName').textContent = details.name;
   document.getElementById('modalPurok').textContent = details.purok;
   document.getElementById('modalStatus').textContent = status;
+  document.getElementById('modalReason').textContent = details.reason;
   
   // Populate items list
   const itemsHtml = details.items.map(item => 
